@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#152938">
+    <meta name="description" content="A quick public health snapshot for a GitHub repository.">
+    <link rel="stylesheet" href="styles.css">
+    <title>RepoPulse — repository snapshot</title>
+  </head>
+  <body>
+    <header><a class="logo" href="#main">RepoPulse<span> /</span></a><span class="header-note">A clear pulse on your project</span></header>
+    <main id="main">
+      <section class="hero">
+        <p class="eyebrow">Open-source project snapshot</p>
+        <h1>How healthy is a repo today?</h1>
+        <p>Enter a public GitHub repository to see its activity, project signals, and latest release at a glance.</p>
+        <form id="repo-form">
+          <label for="repo-input">GitHub repository</label>
+          <div class="search-row"><span aria-hidden="true">github.com /</span><input id="repo-input" autocomplete="url" placeholder="owner/repository" required><button type="submit">Check repo <span aria-hidden="true">→</span></button></div>
+          <small>Try <button type="button" id="example-button" class="text-button">octocat/Hello-World</button></small>
+        </form>
+      </section>
+      <section id="status" class="status" role="status" aria-live="polite">Repository details will appear here.</section>
+      <section id="results" class="results" hidden aria-labelledby="result-title">
+        <div class="repo-heading"><div><p class="eyebrow">Repository overview</p><h2 id="result-title"></h2><p id="description"></p></div><a id="repo-link" target="_blank" rel="noreferrer">Open on GitHub ↗</a></div>
+        <div id="metrics" class="metrics"></div>
+        <div class="lower-grid">
+          <article class="card"><p class="eyebrow">Recent activity</p><h3 id="activity-title">Latest commit</h3><p id="activity"></p></article>
+          <article class="card"><p class="eyebrow">Release</p><h3 id="release-title">Latest release</h3><p id="release"></p></article>
+        </div>
+        <p class="footnote">RepoPulse reads public GitHub API data. Signals are a starting point for review, not a quality score.</p>
+      </section>
+      <section class="notes"><h2>What this snapshot tells you</h2><p>Stars and activity show public interest. Open issues can reveal maintenance load. The latest commit and release help show whether changes are flowing. None of these numbers alone proves code quality.</p></section>
+    </main>
+    <footer>RepoPulse · Read-only public data · No sign-in required</footer>
+    <script src="app.js" defer></script>
+  </body>
+</html>
