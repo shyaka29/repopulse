@@ -17,7 +17,7 @@
         <p>Enter a public GitHub repository to see its activity, project signals, and latest release at a glance.</p>
         <form id="repo-form">
           <label for="repo-input">GitHub repository</label>
-          <div class="search-row"><span aria-hidden="true">github.com /</span><input id="repo-input" autocomplete="url" placeholder="owner/repository" required><button type="submit">Check repo <span aria-hidden="true">→</span></button></div>
+          <div class="search-row"><span aria-hidden="true">github.com /</span><input id="repo-input" autocomplete="url" placeholder="owner/repository" required><button type="submit">Check repo <span aria-hidden="true">→</span></button><button id="cancel-button" type="button" class="text-button" disabled>Cancel</button></div>
           <small>Try <button type="button" id="example-button" class="text-button">octocat/Hello-World</button></small>
         </form>
       </section>
@@ -29,11 +29,11 @@
           <article class="card"><p class="eyebrow">Recent activity</p><h3 id="activity-title">Latest commit</h3><p id="activity"></p></article>
           <article class="card"><p class="eyebrow">Release</p><h3 id="release-title">Latest release</h3><p id="release"></p></article>
         </div>
-        <p class="footnote">RepoPulse reads public GitHub API data. Signals are a starting point for review, not a quality score.</p>
+        <p class="footnote">GitHub’s repository count combines open issues and pull requests. RepoPulse labels it accordingly. Signals are a starting point for review, not a quality score.</p>
       </section>
       <section class="notes"><h2>What this snapshot tells you</h2><p>Stars and activity show public interest. Open issues can reveal maintenance load. The latest commit and release help show whether changes are flowing. None of these numbers alone proves code quality.</p></section>
     </main>
     <footer>RepoPulse · Read-only public data · No sign-in required</footer>
-    <script src="app.js" defer></script>
+    <script src="core.js" defer></script><script src="app.js" defer></script>
   </body>
 </html>

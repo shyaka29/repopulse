@@ -4,18 +4,13 @@
   const input = document.querySelector("#repo-input");
   const status = document.querySelector("#status");
   const results = document.querySelector("#results");
+  const cancelButton = document.querySelector("#cancel-button");
+  const { repoPath, compact, dateLabel, publicIssueSignal } = window.RepoPulseCore;
   let activeController;
 
   function setStatus(text, error = false) {
     status.textContent = text;
     status.classList.toggle("error", error);
-  }
-
-  function repoPath(value) {
-    const cleaned = value.trim().replace(/^https?:\/\/(www\.)?github\.com\//i, "").replace(/\/$/, "");
-    const parts = cleaned.split("/");
-    if (parts.length !== 2 || !parts.every((part) => /^[A-Za-z0-9_.-]+$/.test(part))) return null;
-    return parts.map(encodeURIComponent).join("/");
   }
 
   async function github(path, signal, optional = false) {
@@ -40,16 +35,6 @@
     return card;
   }
 
-  function compact(value) {
-    return new Intl.NumberFormat(undefined, { notation: value > 999 ? "compact" : "standard", maximumFractionDigits: 1 }).format(value);
-  }
-
-  function dateLabel(value) {
-    if (!value) return "Unknown";
-    const date = new Date(value);
-    return Number.isNaN(date.getTime()) ? "Unknown" : new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(date);
-  }
-
   async function load(value) {
     activeController?.abort();
     const path = repoPath(value);
@@ -61,6 +46,7 @@
     }
     const controller = new AbortController();
     activeController = controller;
+    cancelButton.disabled = false;
     const timedOut = { value: false };
     const timer = setTimeout(() => { timedOut.value = true; controller.abort(); }, 15000);
     results.hidden = true;
@@ -75,12 +61,12 @@
       document.querySelector("#description").textContent = repo.description || "No project description has been added.";
       const link = document.querySelector("#repo-link");
       link.href = repo.html_url;
-      const issues = Math.max(0, repo.open_issues_count - (repo.has_issues ? 0 : repo.open_issues_count));
+      const issueSignal = publicIssueSignal(repo);
       const license = repo.license?.spdx_id || (repo.license ? repo.license.name : "Not detected");
       const grid = document.querySelector("#metrics");
       grid.replaceChildren(
         metric("Stars", compact(repo.stargazers_count)),
-        metric("Open issues", compact(issues)),
+        metric(issueSignal.label, compact(issueSignal.value)),
         metric("Primary language", repo.language || "Not detected"),
         metric("License", license),
       );
@@ -96,6 +82,7 @@
       else if (error.name !== "AbortError") setStatus(error.message || "Could not read this repository.", true);
     } finally {
       clearTimeout(timer);
+      if (activeController === controller) cancelButton.disabled = true;
     }
   }
 
@@ -106,5 +93,13 @@
   document.querySelector("#example-button").addEventListener("click", () => {
     input.value = "octocat/Hello-World";
     load(input.value);
+  });
+
+  cancelButton.addEventListener("click", () => {
+    activeController?.abort();
+    activeController = null;
+    cancelButton.disabled = true;
+    results.hidden = true;
+    setStatus("Request cancelled.");
   });
 })();
